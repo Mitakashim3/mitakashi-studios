@@ -72,8 +72,17 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 #out{margin-top:14px;min-height:160px;font:14px/1.45 ui-monospace,Consolas,monospace;display:none}
 #msg{font-weight:800;margin-left:12px}
 footer{color:var(--dim);font-size:14px}
-.thanks{margin:22px 0 0;font-weight:600}
-.thanks a{color:var(--k-ink);font-weight:800}
+.mail{display:flex;align-items:center;gap:clamp(14px,3vw,24px);margin-top:26px;padding:18px clamp(16px,3vw,26px);background:var(--k-ink);color:var(--kraft);border-radius:8px;text-decoration:none;box-shadow:0 10px 26px #0006}
+.mail:hover .envl,.mail:focus-visible .envl{transform:rotate(-4deg) translateY(-3px)}
+.mail:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.envl{position:relative;flex:none;width:clamp(78px,16vw,110px);aspect-ratio:3/2;background:linear-gradient(160deg,#d6a86f,#a87a45);border-radius:4px;transition:transform .25s}
+.flp{position:absolute;inset:0 0 40% 0;background:#c3925a;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:4px 4px 0 0}
+.stp{position:absolute;right:7%;top:9%;width:24%;aspect-ratio:4/5;background:#f1e6cf;border:2px dotted #8f7454;color:#a3241a;font:800 7px/1.05 Archivo,sans-serif;display:grid;place-items:center;text-align:center}
+.txt b{display:block;font:400 clamp(22px,3.4vw,30px)/1.1 "Saira Stencil One",Archivo,sans-serif;color:var(--kraft)}
+.txt span{color:#e8d7bd;font-weight:600}
+.mail.ready{animation:nudge .6s ease 2}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.mail.ready{animation:none}.envl{transition:none}}
 </style>
 </head>
 <body>
@@ -118,7 +127,10 @@ footer{color:var(--dim);font-size:14px}
     <textarea id="extra"></textarea>
     <button class="go" id="copy">Copy my report</button><span id="msg" role="status"></span>
     <textarea id="out" aria-label="Your report" readonly></textarea>
-    <p class="thanks">Sent your report? <a href="thanks/">There's a letter waiting for you at the depot.</a></p>
+    <a class="mail" id="mail" href="thanks/">
+      <span class="envl" aria-hidden="true"><span class="flp"></span><span class="stp">NIGHT<br>CREW</span></span>
+      <span class="txt"><b>Done? Thank you so much!</b><span>Click to open your letter from the Night Sort Depot</span></span>
+    </a>
   </div>
 </section>
 
@@ -236,6 +248,7 @@ function report() {
   return L.join('\n');
 }
 
+function done() { const m = $('mail'); m.classList.remove('ready'); void m.offsetWidth; m.classList.add('ready'); m.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -246,8 +259,8 @@ document.addEventListener('click', (e) => {
   else if (b.id === 'copy') {
     const text = report(), out = $('out');
     out.value = text; out.style.display = 'block';
-    navigator.clipboard.writeText(text).then(() => { $('msg').textContent = 'Copied. Paste it in a message to me, then open your letter below.'; })
-      .catch(() => { out.select(); $('msg').textContent = 'Select the text below and copy it.'; });
+    navigator.clipboard.writeText(text).then(() => { $('msg').textContent = 'Copied. Paste it in a message to me, then open your letter below.'; done(); })
+      .catch(() => { out.select(); $('msg').textContent = 'Select the text below and copy it.'; done(); });
   }
   save();
 });
