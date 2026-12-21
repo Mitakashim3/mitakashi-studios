@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Sort friends playtest</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17110d;--bg2:#211812;--ink:#efe4d4;--dim:#b9a892;--kraft:#c99a62;--kraft2:#b5864f;--k-ink:#20150c;--red:#e0402f;--ok:#8fc46a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:radial-gradient(120% 90% at 80% 0%,#3a2a1c 0%,var(--bg) 60%)}
+.label{background:var(--kraft);color:var(--k-ink);border-radius:6px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 40px #0008, inset 0 0 0 2px #0000000f;position:relative}
+.label::after{content:"";position:absolute;top:-10px;left:12%;width:30%;height:22px;background:#d9c59d;opacity:.75;transform:rotate(-2deg);border-radius:2px}
+h1{font:400 clamp(34px,6vw,54px)/1.05 "Saira Stencil One",Archivo,sans-serif;margin:6px 0 10px}
+.lead{max-width:62ch;margin:0;font-size:17px}
+.rec{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.rec i{width:12px;height:12px;border-radius:50%;background:var(--red)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+nav button{font:inherit;cursor:pointer;min-height:64px;border:2px dashed #20150c55;background:#e3c08f;color:var(--k-ink);border-radius:6px;padding:12px 10px;text-align:center}
+nav button b{display:block;font:400 22px/1.1 "Saira Stencil One",Archivo,sans-serif}
+nav button span{font-size:13px}
+nav button[aria-selected=true]{background:var(--k-ink);color:var(--kraft);border:2px solid var(--k-ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h2{font:400 clamp(26px,4vw,34px)/1.1 "Saira Stencil One",Archivo,sans-serif;margin:0 0 6px;color:var(--kraft)}
+h3{font-size:21px;line-height:1.2;margin:28px 0 8px;color:var(--kraft)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;padding:0;margin:14px 0 0;list-style:none}
+.rules li{padding-left:24px;position:relative;color:var(--ink)}
+.rules li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--kraft);border-radius:2px}
+.rules b{color:var(--kraft)}
+.sec{background:var(--bg2)}
+.who{color:var(--dim);margin:0 0 6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff14}
+.item p{margin:0}
+.btns{display:flex;gap:6px}
+.btns button{font:600 14px Archivo,sans-serif;min-width:44px;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #ffffff30;background:transparent;color:var(--ink);cursor:pointer}
+.btns button[data-v=ok][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#13200b}
+.btns button[data-v=bad][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.btns button[data-v=na][aria-pressed=true]{background:#5a4a3c;border-color:#5a4a3c}
+.note{grid-column:1/-1}
+input,textarea,select{font:16px Archivo,sans-serif;width:100%;background:#120d0a;color:var(--ink);border:1px solid #ffffff2a;border-radius:6px;padding:10px 12px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.fun{display:flex;gap:6px;flex-wrap:wrap}
+.fun button{font:800 16px Archivo,sans-serif;width:48px;height:48px;border-radius:50%;border:2px solid var(--kraft);background:transparent;color:var(--kraft);cursor:pointer}
+.fun button[aria-pressed=true]{background:var(--kraft);color:var(--k-ink)}
+.count{font-weight:800;color:var(--kraft)}
+.report{background:var(--kraft);color:var(--k-ink)}
+.report h2{color:var(--k-ink)}
+.report input,.report select,.report textarea{background:#f3e3c7;color:var(--k-ink);border-color:#20150c40}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}
+.go{font:800 17px Archivo,sans-serif;min-height:52px;padding:0 26px;margin-top:18px;border:0;border-radius:6px;background:var(--k-ink);color:var(--kraft);cursor:pointer}
+#out{margin-top:14px;min-height:160px;font:14px/1.45 ui-monospace,Consolas,monospace;display:none}
+#msg{font-weight:800;margin-left:12px}
+footer{color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="label">
+      <span class="rec"><i></i>Night shift test</span>
+      <h1>Night Sort friends playtest</h1>
+      <p class="lead">Thanks for testing my game. There are four rounds: first alone, then with two, three and four players. While you play, mark each line OK or a problem. At the end, copy your report and send it to me.</p>
+      <nav id="tabs" role="tablist" aria-label="Rounds"></nav>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Before you start</h2>
+    <ul class="rules">
+      <li><b>Don't ask for help.</b> I want to see if the game explains itself. If you get stuck or confused, write down where.</li>
+      <li><b>Don't buy anything.</b> Robux prices aren't final, and a purchase spends real Robux.</li>
+      <li><b>Something broke?</b> Take a screenshot and note the night number and what you were doing.</li>
+      <li><b>On a PC,</b> set your graphics high if your computer can handle it. If you can, play at least one round on a phone.</li>
+      <li><b>Play like you normally would,</b> and stop when you would normally stop. That tells me something too.</li>
+      <li><b>Voice or chat is fine</b> during team rounds. Just don't tell first-timers what's coming.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sec" id="round" aria-live="polite"></section>
+
+<section class="band report">
+  <div class="wrap">
+    <h2>Send your report</h2>
+    <p class="lead">Your answers stay in this browser until you copy them. Fill in what you can; blank lines are fine.</p>
+    <div class="row">
+      <div><label for="name">Your name</label><input id="name" autocomplete="off"></div>
+      <div><label for="device">What you played on</label>
+        <select id="device"><option value="">Pick one</option><option>PC</option><option>Laptop</option><option>Phone</option><option>Tablet</option><option>Console</option></select></div>
+    </div>
+    <label for="extra">Anything else?</label>
+    <textarea id="extra"></textarea>
+    <button class="go" id="copy">Copy my report</button><span id="msg" role="status"></span>
+    <textarea id="out" aria-label="Your report" readonly></textarea>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Night Sort is a co-op horror game, coming to Roblox. Join the community: <a href="https://tinyurl.com/NightSort" style="color:var(--kraft)">tinyurl.com/NightSort</a></div></footer>
+
+<script>
+{
+const R = [
+  { id: 'solo', name: 'Solo', who: 'You alone, on a fresh start if you can', groups: [
+    ['The yard (where you arrive)', [
+      'A tape plays the first time you arrive. I followed what it was about.',
+      'I found out how to start a shift without anyone telling me.',
+      'I found the torch and could use it.',
+      'Nothing in the yard looked broken: floating things, holes, walking through walls, too dark to see.',
+      'The buttons on the screen (shop, pets, settings, invite) did what I expected.'
+    ]],
+    ['The first nights', [
+      'Within a minute of starting, I knew what my job was.',
+      'I made the night\'s target, or I knew how close I got.',
+      'When something went wrong in the night, I knew what to do.',
+      'I heard danger coming before I saw it.',
+      'If I got caught, I understood what happened and what to do next.',
+      'If I got sleepy, I found a way to fix it.',
+      'Between nights, I found the shop and the pets.',
+      'Nothing got stuck: doors, items, the screen, my character.'
+    ]],
+    ['Saving', [
+      'I left the game, came back, and my progress was still there.'
+    ]]
+  ], q: ['How many nights did you play, and why did you stop?', 'Scariest moment', 'Most confusing moment'] },
+  { id: 'duo', name: 'Duo', who: 'Two players', groups: [
+    ['Getting in together', [
+      'We picked a crew size of two and clocked in together.',
+      'If one of us loaded slowly, the night waited for them.'
+    ]],
+    ['Playing as a team', [
+      'We both saw the same things in the same places: doors, parcels, danger.',
+      'When my partner got caught, I found them and freed them in time.',
+      'Freeing my partner worked even right next to a door.',
+      'I could tell when my partner was in trouble, even from far away.',
+      'The pay at the end felt fair for two people.',
+      'I could see my partner\'s pet and looks.'
+    ]]
+  ], q: ['Too easy, about right, or too hard with two?', 'Best moment together', 'Most confusing moment'] },
+  { id: 'trio', name: 'Trio', who: 'Three players', groups: [
+    ['Getting in together', [
+      'All three of us got into the same shift without trouble.'
+    ]],
+    ['Playing as a team', [
+      'Everyone always had something to do. Nobody stood around.',
+      'When two of us got caught, the third could save both.',
+      'No lag, no rubber-banding, no one teleporting around.',
+      'The night still felt scary with three.'
+    ]]
+  ], q: ['Too easy, about right, or too hard with three?', 'Scariest moment', 'Most confusing moment'] },
+  { id: 'four', name: 'Four', who: 'A full crew of four', groups: [
+    ['Getting in together', [
+      'All four of us fit into one bay and started together.',
+      'Loading didn\'t take too long with four.'
+    ]],
+    ['Playing as a team', [
+      'No lag, even with all four of us busy at once.',
+      'The night still felt scary with four, not crowded or easy.',
+      'Everyone saw the right pay and results at the end.',
+      'If someone joined late or left, the game handled it.'
+    ]]
+  ], q: ['Too easy, about right, or too hard with four?', 'Would you play this again with friends? Why?', 'One thing you would change'] }
+];
+const KEY = 'nightsort-playtest-1';
+const blank = () => ({ tab: 'solo', name: '', device: '', extra: '', r: {} });
+let S = blank();
+const $ = (i) => document.getElementById(i);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const rs = (id) => (S.r[id] ||= { v: {}, n: {}, q: {}, fun: 0 });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const items = (r) => r.groups.flatMap(([, list], g) => list.map((t, i) => ({ k: g + '-' + i, t })));
+
+function tabs() {
+  $('tabs').innerHTML = R.map((r) => {
+    const s = rs(r.id), all = items(r), done = all.filter((x) => s.v[x.k]).length;
+    return `<button role="tab" id="tab-${r.id}" data-tab="${r.id}" aria-selected="${S.tab === r.id}"><b>${r.name}</b><span>${done} of ${all.length}</span></button>`;
+  }).join('');
+}
+function round() {
+  const r = R.find((x) => x.id === S.tab) || R[0], s = rs(r.id);
+  $('round').innerHTML = `<div class="wrap"><h2>${r.name} round</h2><p class="who">${r.who}</p>` +
+    r.groups.map(([title, list], g) => `<h3>${title}</h3>` + list.map((t, i) => {
+      const k = g + '-' + i, v = s.v[k] || '';
+      return `<div class="item"><p>${t}</p><div class="btns" role="group" aria-label="Result">` +
+        [['ok', 'OK'], ['bad', 'Problem'], ['na', 'Skip']].map(([val, lab]) =>
+          `<button data-k="${k}" data-v="${val}" aria-pressed="${v === val}">${lab}</button>`).join('') +
+        `</div>${v === 'bad' ? `<input class="note" id="n-${r.id}-${k}" data-n="${k}" placeholder="What happened? Which night?" value="${esc(s.n[k] || '')}">` : ''}</div>`;
+    }).join('')).join('') +
+    `<h3>After this round</h3>` +
+    r.q.map((q, i) => `<label for="q-${r.id}-${i}">${q}</label><textarea id="q-${r.id}-${i}" data-q="${i}">${esc(s.q[i] || '')}</textarea>`).join('') +
+    `<label>How fun was it? (1 to 5)</label><div class="fun" role="group" aria-label="Fun score">` +
+    [1, 2, 3, 4, 5].map((n) => `<button data-fun="${n}" aria-pressed="${s.fun === n}">${n}</button>`).join('') + `</div></div>`;
+}
+function all() { tabs(); round(); $('name').value = S.name; $('device').value = S.device; $('extra').value = S.extra; }
+
+function report() {
+  const L = [`Night Sort playtest report from ${S.name || '(no name)'}, played on ${S.device || '(not said)'}`];
+  for (const r of R) {
+    const s = rs(r.id), list = items(r);
+    if (!list.some((x) => s.v[x.k]) && !s.fun && !Object.values(s.q).some(Boolean)) continue;
+    L.push('', `== ${r.name} ==`);
+    for (const x of list) {
+      const v = s.v[x.k];
+      L.push(`${v === 'ok' ? '[OK]' : v === 'bad' ? '[PROBLEM]' : v === 'na' ? '[skip]' : '[ ]'} ${x.t}` + (v === 'bad' && s.n[x.k] ? `\n    -> ${s.n[x.k]}` : ''));
+    }
+    r.q.forEach((q, i) => s.q[i] && L.push(`${q}: ${s.q[i]}`));
+    if (s.fun) L.push(`Fun: ${s.fun} of 5`);
+  }
+  if (S.extra) L.push('', `Anything else: ${S.extra}`);
+  return L.join('\n');
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const s = rs(S.tab);
+  if (b.dataset.tab) { S.tab = b.dataset.tab; if (location.hash !== '#' + S.tab) history.replaceState(null, '', '#' + S.tab); all(); }
+  else if (b.dataset.k) { s.v[b.dataset.k] = s.v[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; tabs(); round(); if (s.v[b.dataset.k] === 'bad') $(`n-${S.tab}-${b.dataset.k}`)?.focus(); }
+  else if (b.dataset.fun) { s.fun = +b.dataset.fun; round(); }
+  else if (b.id === 'copy') {
+    const text = report(), out = $('out');
+    out.value = text; out.style.display = 'block';
+    navigator.clipboard.writeText(text).then(() => { $('msg').textContent = 'Copied. Paste it in a message to me.'; })
+      .catch(() => { out.select(); $('msg').textContent = 'Select the text below and copy it.'; });
+  }
+  save();
+});
+document.addEventListener('input', (e) => {
+  const t = e.target, s = rs(S.tab);
+  if (t.dataset.n) s.n[t.dataset.n] = t.value;
+  else if (t.dataset.q) s.q[t.dataset.q] = t.value;
+  else if (t.id === 'name' || t.id === 'device' || t.id === 'extra') S[t.id] = t.value;
+  save();
+});
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (R.some((r) => r.id === h)) { S.tab = h; all(); } });
+
+function start(d) {
+  let st = d && d.r ? d : null;
+  if (!st) { try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  S = Object.assign(blank(), st || {});
+  const h = location.hash.slice(1);
+  if (R.some((r) => r.id === h)) S.tab = h;
+  all();
+}
+start(null);
+}
+</script>
+</body>
+</html>
