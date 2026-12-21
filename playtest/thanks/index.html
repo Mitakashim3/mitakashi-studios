@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for the night crew</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A thank-you letter for the friends who tested Night Sort, a co-op horror game coming to Roblox.">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A letter for the night crew">
+<meta property="og:description" content="You made it through the night shift. Open your letter.">
+<meta property="og:url" content="https://mitakashim3.github.io/mitakashi-studios/playtest/thanks/">
+<meta property="og:image" content="https://mitakashim3.github.io/mitakashi-studios/playtest/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Special+Elite&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120d0a;--ink:#efe4d4;--dim:#a8977f;--kraft:#c99a62;--kraft2:#a87a45;--paper:#f1e6cf;--p-ink:#2a2018;--red:#c8372a;--stamp:#a3241a}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(90% 60% at 50% 0%,#2c2017 0%,var(--bg) 70%);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:clamp(24px,5vw,56px) max(16px,4vw) 48px}
+.logo{display:block;width:min(240px,62%);height:auto;margin:0 auto 22px}
+.intro{text-align:center;color:var(--dim);margin:0 0 26px}
+
+/* the envelope */
+.env{position:relative;display:block;width:100%;aspect-ratio:3/2;border:0;padding:0;cursor:pointer;background:none;font:inherit;color:inherit}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,var(--kraft) 0%,var(--kraft2) 100%);border-radius:6px;box-shadow:0 24px 50px #000a}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#d6a86f,#b98a55);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;border-radius:6px 6px 0 0;transition:transform .7s ease}
+.env .addr{position:absolute;left:9%;bottom:14%;color:var(--p-ink);font:clamp(15px,3.4vw,20px)/1.35 "Special Elite",monospace;text-align:left}
+.env .addr s{color:var(--p-ink)}
+.env .stamp{position:absolute;right:7%;top:9%;width:15%;aspect-ratio:4/5;background:var(--paper);border:3px dotted #8f7454;display:grid;place-items:center;color:var(--stamp);font:700 clamp(10px,2vw,13px) Archivo,sans-serif;text-align:center;line-height:1.1}
+.env .tape{position:absolute;left:50%;top:50%;width:34%;height:15%;transform:translate(-50%,-30%) rotate(-3deg);background:#d9c59dcc;display:grid;place-items:center;color:var(--p-ink);font:800 clamp(12px,2.6vw,16px) Archivo,sans-serif}
+.env:hover .tape,.env:focus-visible .tape{background:#e6d4ae}
+.env:focus-visible{outline:3px solid var(--red);outline-offset:6px;border-radius:6px}
+.open .env .flap{transform:rotateX(180deg)}
+.open .env{pointer-events:none}
+.open .env .tape{opacity:0;transition:opacity .2s}
+
+/* the letter */
+.letter{display:none;position:relative;background:var(--paper);color:var(--p-ink);border-radius:3px;padding:clamp(22px,5vw,44px);margin-top:-38%;box-shadow:0 20px 44px #000b;font:clamp(15px,2.2vw,17px)/1.7 "Special Elite",monospace}
+.open .letter{display:block;animation:out .9s .35s ease both}
+@keyframes out{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #2a201833;padding-bottom:12px;margin-bottom:20px}
+.head b{font:400 clamp(20px,4vw,26px)/1.05 "Saira Stencil One",Archivo,sans-serif}
+.head small{font-size:13px;text-align:right;color:#5a4836}
+.letter p{margin:0 0 14px}
+.sign{margin-top:22px}
+.ps{margin-top:22px;font-size:.92em;color:#3d3024}
+.ink{position:absolute;right:7%;top:42%;transform:rotate(-14deg) scale(1);border:4px solid var(--stamp);color:var(--stamp);font:800 clamp(16px,3.4vw,22px)/1.1 Archivo,sans-serif;padding:8px 12px;border-radius:6px;text-align:center;opacity:.92}
+.open .ink{animation:stamp .35s 1.6s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.92}}
+
+/* the staff card */
+.card{display:none;margin-top:28px;background:#1d1611;border:1px solid #ffffff1f;border-radius:10px;padding:18px;gap:14px 18px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.open .card{display:grid;animation:out .6s 2.1s ease both}
+.card img{width:72px;height:72px;border-radius:10px}
+.card b{display:block;font:400 22px/1.1 "Saira Stencil One",Archivo,sans-serif;color:var(--kraft)}
+.card span{color:var(--dim);font-size:15px}
+.rounds{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.rounds i{font-style:normal;font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid #ffffff2a;color:var(--dim)}
+.rounds i.on{background:var(--kraft);border-color:var(--kraft);color:#20150c}
+.name{display:flex;gap:8px;margin-top:22px}
+.name input{flex:1;font:16px Archivo,sans-serif;background:#1d1611;color:var(--ink);border:1px solid #ffffff2a;border-radius:6px;padding:10px 12px;min-height:44px}
+.name button,.links a{font:800 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--kraft);color:#20150c;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.links{display:none;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.open .links{display:flex;animation:out .6s 2.4s ease both}
+.links a.alt{background:transparent;color:var(--kraft);border:1px solid var(--kraft)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../logo.webp" width="240" height="141" alt="Night Sort">
+  <p class="intro">Something came for you at the depot.</p>
+
+  <button class="env" id="env" aria-label="Open the envelope">
+    <span class="body"></span>
+    <span class="stamp">NIGHT<br>CREW</span>
+    <span class="addr">To: <span id="to">the night crew</span><br><s>Address</s> not needed</span>
+    <span class="flap"></span>
+    <span class="tape">Tap to open</span>
+  </button>
+
+  <article class="letter" id="letter" aria-live="polite">
+    <div class="head"><b>Night Sort Depot</b><small>Staff office<br>After hours</small></div>
+    <p>Dear <span class="who">night crew</span>,</p>
+    <p>Congratulations. You made it through the night shift.</p>
+    <p>You sorted the parcels, you listened to the things in the back rooms, and you still came back for another night. Every problem you marked and every note you wrote goes straight into the next build. The game is better because you clocked in.</p>
+    <p>You were here before anyone else, back when the lights still flickered and the doors still stuck. I won't forget that.</p>
+    <p>Thank you for testing my game.</p>
+    <p class="sign">The developer<br>Mitakashi Studios</p>
+    <p class="ps">P.S. Don't worry about the address. The depot knows where to find you.</p>
+    <div class="ink">NIGHT CREW<br>TESTED</div>
+  </article>
+
+  <div class="card" id="card">
+    <img src="../icon-192.png" width="72" height="72" alt="">
+    <div><b class="who">Night crew</b><span>Founding tester, Night Sort</span></div>
+    <div class="rounds" id="rounds"></div>
+  </div>
+
+  <div class="links">
+    <a href="https://tinyurl.com/NightSort">Join the community</a>
+    <a class="alt" href="../">Back to the checklist</a>
+  </div>
+
+  <form class="name" id="nameForm">
+    <input id="nameIn" placeholder="Your name for the letter" autocomplete="off" aria-label="Your name for the letter">
+    <button>Use it</button>
+  </form>
+</main>
+<script>
+{
+const KEY = 'nightsort-playtest-1';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+const R = [['solo', 'Solo'], ['duo', 'Duo'], ['trio', 'Trio'], ['four', 'Four']];
+function show(name) {
+  const n = (name || '').trim();
+  document.getElementById('to').textContent = n || 'the night crew';
+  document.querySelectorAll('.who').forEach((e, i) => { e.textContent = n || (i ? 'Night crew' : 'night crew'); });
+  document.getElementById('nameIn').value = n;
+}
+const played = (id) => { const r = st.r && st.r[id]; return !!r && (Object.values(r.v || {}).some(Boolean) || r.fun > 0); };
+document.getElementById('rounds').innerHTML = R.map(([id, label]) => `<i class="${played(id) ? 'on' : ''}">${label}${played(id) ? ' done' : ''}</i>`).join('');
+show(st.name);
+document.getElementById('env').addEventListener('click', () => { document.body.classList.add('open'); document.getElementById('letter').focus?.(); });
+document.getElementById('nameForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = document.getElementById('nameIn').value.slice(0, 40);
+  st.name = v; show(v);
+  try { const all = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; all.name = v; localStorage.setItem(KEY, JSON.stringify(all)); } catch (err) {}
+});
+}
+</script>
+</body>
+</html>

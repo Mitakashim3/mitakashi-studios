@@ -72,6 +72,8 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 #out{margin-top:14px;min-height:160px;font:14px/1.45 ui-monospace,Consolas,monospace;display:none}
 #msg{font-weight:800;margin-left:12px}
 footer{color:var(--dim);font-size:14px}
+.thanks{margin:22px 0 0;font-weight:600}
+.thanks a{color:var(--k-ink);font-weight:800}
 </style>
 </head>
 <body>
@@ -116,6 +118,7 @@ footer{color:var(--dim);font-size:14px}
     <textarea id="extra"></textarea>
     <button class="go" id="copy">Copy my report</button><span id="msg" role="status"></span>
     <textarea id="out" aria-label="Your report" readonly></textarea>
+    <p class="thanks">Sent your report? <a href="thanks/">There's a letter waiting for you at the depot.</a></p>
   </div>
 </section>
 
@@ -243,7 +246,7 @@ document.addEventListener('click', (e) => {
   else if (b.id === 'copy') {
     const text = report(), out = $('out');
     out.value = text; out.style.display = 'block';
-    navigator.clipboard.writeText(text).then(() => { $('msg').textContent = 'Copied. Paste it in a message to me.'; })
+    navigator.clipboard.writeText(text).then(() => { $('msg').textContent = 'Copied. Paste it in a message to me, then open your letter below.'; })
       .catch(() => { out.select(); $('msg').textContent = 'Select the text below and copy it.'; });
   }
   save();
