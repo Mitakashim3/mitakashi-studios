@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Night Sort friends playtest</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Help test Night Sort, a co-op horror game coming to Roblox: four rounds, solo to four players.">
+<meta name="description" content="Help test Night Sort [BETA], a co-op horror game on Roblox: a crew test for two to four players.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Night Sort friends playtest">
-<meta property="og:description" content="Help test Night Sort, a co-op horror game coming to Roblox: four rounds, solo to four players.">
+<meta property="og:description" content="Help test Night Sort [BETA], a co-op horror game on Roblox: a crew test for two to four players.">
 <meta property="og:url" content="https://mitakashim3.github.io/mitakashi-studios/playtest/">
 <meta property="og:image" content="https://mitakashim3.github.io/mitakashi-studios/playtest/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,6 +37,7 @@ h1{font:400 clamp(34px,6vw,54px)/1.05 "Saira Stencil One",Archivo,sans-serif;mar
 .rec i{width:12px;height:12px;border-radius:50%;background:var(--red)}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 nav button{font:inherit;cursor:pointer;min-height:64px;border:2px dashed #20150c55;background:#e3c08f;color:var(--k-ink);border-radius:6px;padding:12px 10px;text-align:center}
+nav button:first-child{grid-column:1/-1}
 nav button b{display:block;font:400 22px/1.1 "Saira Stencil One",Archivo,sans-serif}
 nav button span{font-size:13px}
 nav button[aria-selected=true]{background:var(--k-ink);color:var(--kraft);border:2px solid var(--k-ink)}
@@ -92,7 +93,7 @@ footer{color:var(--dim);font-size:14px}
     <div class="label">
       <span class="rec"><i></i>Night shift test</span>
       <h1>Night Sort friends playtest</h1>
-      <p class="lead">Thanks for testing my game. There are four rounds: first alone, then with two, three and four players. While you play, mark each line OK or a problem. At the end, copy your report and send it to me.</p>
+      <p class="lead">Thanks for testing my game. Start with the <b>Crew</b> round: two to four of you, Nights 1 to 4, about 40 minutes. The other rounds are extra, for when you want more. While you play, mark each line OK or a problem. At the end, copy your report and send it to me.</p>
       <nav id="tabs" role="tablist" aria-label="Rounds"></nav>
     </div>
   </div>
@@ -102,6 +103,7 @@ footer{color:var(--dim);font-size:14px}
   <div class="wrap">
     <h2>Before you start</h2>
     <ul class="rules">
+      <li><b>How to join:</b> search <b>Night Sort [BETA]</b> on Roblox, or use <a href="https://www.roblox.com/games/122146481877617" style="color:var(--kraft)">this link</a>. For now you must be 16 or older and have done Roblox's age check.</li>
       <li><b>Don't ask for help.</b> I want to see if the game explains itself. If you get stuck or confused, write down where.</li>
       <li><b>Don't buy anything.</b> Robux prices aren't final, and a purchase spends real Robux.</li>
       <li><b>Something broke?</b> Take a screenshot and note the night number and what you were doing.</li>
@@ -134,11 +136,44 @@ footer{color:var(--dim);font-size:14px}
   </div>
 </section>
 
-<footer class="band"><div class="wrap">Night Sort is a co-op horror game, coming to Roblox. Join the community: <a href="https://tinyurl.com/NightSort" style="color:var(--kraft)">tinyurl.com/NightSort</a></div></footer>
+<footer class="band"><div class="wrap">Night Sort is a co-op horror game on Roblox, now in beta. Join the community: <a href="https://tinyurl.com/NightSort" style="color:var(--kraft)">tinyurl.com/NightSort</a></div></footer>
 
 <script>
 {
 const R = [
+  { id: 'crew', name: 'Crew', who: 'Two to four players, at least one on a phone. Play Nights 1 to 4 together.', groups: [
+    ['Getting in together', [
+      'I found the game and could join it without trouble.',
+      'We all got into the same bay and started the shift together.',
+      'If someone loaded slowly or got an ad first, the night waited for them.'
+    ]],
+    ['Nights 1 and 2', [
+      'By the end of Night 1 I knew what my job was, and nobody had to tell me.',
+      'There were enough parcels to keep all of us busy.',
+      'The night\'s target felt fair for our crew.',
+      'It felt like the middle of the night.',
+      'Between nights, I knew how to start the next one or wait.'
+    ]],
+    ['Night 3 (this one is different)', [
+      'I understood what was going on and what we had to do.',
+      'I knew where to go, even when it got busy.',
+      'When someone was in trouble, I could see it and we could help in time.',
+      'We all saw the same big moments at the same time.',
+      'I understood how the night ended.'
+    ]],
+    ['After Night 4', [
+      'Everyone saw the right pay and results.',
+      'No lag, no freezes, nobody teleporting around.',
+      'Nothing got stuck: doors, items, the screen, my character.',
+      'I left the game, came back, and my progress was still there.'
+    ]],
+    ['On a phone (skip these on a PC)', [
+      'The words are big enough to read, and nothing covers anything else.',
+      'Walking, looking around, picking up and throwing feel fine.',
+      'It is dark, but I could still see where I was going.',
+      'It ran smoothly the whole time.'
+    ]]
+  ], q: ['Which nights did you play, and why did you stop?', 'Where did you get stuck or confused? Which night?', 'Scariest moment, and any moment that wasn\'t scary but should be', 'Parcels: too slow, about right, or too fast? How many players?', 'Night 3: too easy, about right, or too hard?', 'Would you play again tomorrow? Why, or why not?'] },
   { id: 'solo', name: 'Solo', who: 'You alone, on a fresh start if you can', groups: [
     ['The yard (where you arrive)', [
       'A tape plays the first time you arrive. I followed what it was about.',
@@ -200,7 +235,7 @@ const R = [
   ], q: ['Too easy, about right, or too hard with four?', 'Would you play this again with friends? Why?', 'One thing you would change'] }
 ];
 const KEY = 'nightsort-playtest-1';
-const blank = () => ({ tab: 'solo', name: '', device: '', extra: '', r: {} });
+const blank = () => ({ tab: 'crew', name: '', device: '', extra: '', r: {} });
 let S = blank();
 const $ = (i) => document.getElementById(i);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
